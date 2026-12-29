@@ -114,3 +114,195 @@
     padding: 2rem 2.5rem;
   }
 }
+
+/* TokenOps Ninja */
+.title-icon {
+  height: 1em;
+  vertical-align: -0.12em;
+  filter: drop-shadow(0 0 0.75px rgba(255, 255, 255, 0.8));
+}
+
+.proof {
+  margin: 1.5rem 0 2.5rem;
+}
+
+/* The chart image has its own caption baked in at the bottom; crop it off, the figcaption says it legibly */
+.proof img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1785 / 334;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+}
+
+.proof figcaption {
+  margin-top: 0.75rem;
+  color: var(--white);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cost-before,
+.cost-avoided {
+  color: #ff6b63;
+}
+
+.cost-now {
+  color: #34d058;
+}
+
+.cost-avoided {
+  text-decoration: line-through;
+}
+
+.columns {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.columns p + p {
+  margin-top: 0.85rem;
+}
+
+.columns ul {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.columns li + li {
+  margin-top: 0.5rem;
+}
+
+.columns strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.columns .price {
+  color: var(--white);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+@media (min-width: 760px) {
+  .columns {
+    grid-template-columns: 3fr 2fr;
+    gap: 3rem;
+  }
+}
+
+/* Simulated terminal. main.js adds .is-visible when it scrolls into view, which starts the playback. */
+.terminal-container {
+  margin-top: 1.25rem;
+  overflow: hidden;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #0a0a0a;
+  font-family: ui-monospace, "SF Mono", Menlo, "Courier New", monospace;
+  font-size: 13px;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #333;
+  background: #1a1a1a;
+}
+
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red { background: #ff5f56; }
+.terminal-dot.yellow { background: #ffbd2e; }
+.terminal-dot.green { background: #27c93f; }
+
+.terminal-title {
+  margin: 0 auto;
+  color: #999;
+  font-size: 12px;
+}
+
+.terminal-body {
+  padding: 1.25rem;
+  color: var(--white);
+}
+
+.term-line {
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  animation: term-show 0.1s forwards;
+}
+
+.terminal-container:not(.is-visible) .term-line {
+  animation-play-state: paused;
+}
+
+.prompt { margin-right: 0.5rem; color: #27c93f; }
+.term-line.error { margin-bottom: 1.25rem; padding-left: 1.25rem; color: #ff6b63; }
+.term-line.comment { margin-bottom: 1rem; color: #999; }
+
+.ninja-guardrail {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border-radius: 4px;
+  background: rgba(255, 95, 86, 0.14);
+  color: #e0e0e0;
+}
+
+.ninja-icon { margin-right: 0.5rem; }
+.ninja-guardrail strong { color: #ff8a83; }
+.ninja-guardrail code { padding: 0.1rem 0.35rem; border-radius: 3px; background: #222; }
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.2em;
+  overflow: hidden;
+  background: var(--white);
+  vertical-align: middle;
+  animation: term-blink 1s step-end infinite;
+}
+
+.terminal-footer {
+  padding: 0.6rem 1rem;
+  border-top: 1px solid #333;
+  background: #111;
+  color: #999;
+  font-size: 12px;
+  text-align: right;
+}
+
+@keyframes term-show { to { opacity: 1; } }
+@keyframes term-blink { 50% { opacity: 0; } }
+
+.term-line.delay-2 { animation-delay: 1s; }
+.term-line.delay-3 { animation-delay: 2s; }
+.term-line.delay-4 { animation-delay: 3s; }
+.term-line.delay-5 { animation-delay: 4s; }
+.term-line.delay-6 { animation-delay: 5s; }
+.term-line.delay-7 { animation-delay: 6s; }
+.term-line.delay-8 { animation-delay: 7s; }
+.term-line.delay-9 { animation-delay: 8s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .term-line,
+  .cursor {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (scripting: none) {
+  .term-line {
+    opacity: 1;
+    animation: none;
+  }
+}
